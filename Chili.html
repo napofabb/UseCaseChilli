@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem Definition Canvas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #0e1218;
+        }
+
+        .gradient-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #005c99, #33cc99, #005c99, #33cc99);
+            background-size: 400% 400%;
+            z-index: -2;
+            transition: background-position 0.2s ease;
+        }
+
+        .blur-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        .canvas-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 16px 64px rgba(0, 0, 0, 0.4);
+            color: white;
+            padding: 3rem;
+            max-width: 95%;
+            margin: 2rem auto;
+            border-radius: 2rem;
+            text-align: left;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+        }
+
+        .header-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            margin-left: 2rem;
+            flex-shrink: 0;
+        }
+
+        .infographic-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .info-block {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-block:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .question-title {
+            color: #d1e2ff;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .explanation-text {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+        }
+
+        .icon-container {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 0.5rem;
+        }
+
+        .icon-container svg {
+            width: 100%;
+            height: 100%;
+            fill: #d1e2ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-background"></div>
+    <div class="blur-overlay"></div>
+
+    <div class="canvas-card">
+        <div class="header-container">
+            <h1 class="text-5xl md:text-6xl font-bold">FAMA & AWS - Use Case Study - Chilli</h1>
+            <img src="chili.png" alt="Placeholder photo">
+        </div>
+        
+        <div class="infographic-grid">
+            <!-- What is the problem? -->
+            <div class="info-block">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.92 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.85l1.24-1.26c.45-.45.79-1.06.79-1.79 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.35 1.74-.93 2.37z"/>
+                    </svg>
+                </div>
+                <div class="question-title">What is the problem?</div>
+                <div class="explanation-text">
+                    1. PRICE ISSUE : Chilli Price volatile in market because of Market Sentiment Issue.
+					|
+					2. DISTRIBUTION ISSUE: Price Determination including import and local, based on locality sentiment. : i.e: Chili price at Kelantan hike at Maximum price, the distributor will sell the crops at that location because of good price.
+					|
+					3. CHILLI DATA: The Wholeseller hard to identify the chilli price at the cetrtain point because of lack information about the crop supply and demand data.
+                </div>
+            </div>
+            
+            <!-- Where does the problem occur? -->
+            <div class="info-block">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                    </svg>
+                </div>
+                <div class="question-title">Where does the problem occur?</div>
+                <div class="explanation-text">
+                    1. Farmer -> Whole Malaysia (Production Area).
+					2. Consumer -> Whole Malaysia.
+					3. Location determination occur after the event because of lack data before the event.
+                </div>
+            </div>
+
+            <!-- When does the problem occur? -->
+            <div class="info-block">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.96 15.65h-1.92v-8.86h3.42l-.5 2.14.08.31.81.39.06.31-.95 6.17z"/>
+                    </svg>
+                </div>
+                <div class="question-title">When does the problem occur?</div>
+                <div class="explanation-text">
+                    1. Highest price (July, December) -> Consumer
+					2. Lowest Price (March - May) - Farmer
+                </div>
+            </div>
+
+            <!-- How is the problem measured? -->
+            <div class="info-block">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19.4 12.98c.08-.33.15-.66.15-1.01 0-.34-.07-.67-.15-1.01l2.21-1.71c.21-.17.26-.45.1-.66l-2.2-3.81c-.13-.22-.4-.3-.6-.22l-2.73 1.11c-.55-.45-1.18-.84-1.85-1.13L13 2.9c-.06-.24-.28-.4-.5-.4h-4.4c-.22 0-.44.16-.5.4l-.56 2.76c-.68.29-1.31.68-1.86 1.13L2.68 7.9c-.21.08-.28.36-.18.6L4.7 12.2c-.08.34-.15.67-.15 1.01 0 .34.07.67.15 1.01l-2.21 1.71c-.21.17-.26.45-.1.66l2.2 3.81c.13.22.4.3.6.22l2.73-1.11c.55.45 1.18.84 1.85 1.13l.56 2.76c.06.24.28.4.5.4h4.4c.22 0 .44-.16.5-.4l.56-2.76c.68-.29 1.31-.68 1.86-1.13l2.73 1.11c.21.08.28-.19.18-.4l-2.2-3.81zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+                    </svg>
+                </div>
+                <div class="question-title">How is the problem measured?</div>
+                <div class="explanation-text">
+                    1. Increment / Decrement of Price
+					2. Production Quantity
+					3. Import / Export Quantity.
+					4. Consumption Quantity
+                </div>
+            </div>
+
+            <!-- Who is affected by the problem? -->
+            <div class="info-block">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+                <div class="question-title">Who is affected by the problem?</div>
+                <div class="explanation-text">
+                    1. CONSUMER - Hardest to identify which segment most affected . HOUSEHOLD | HOSPITALITY | MANUFACTURE
+					2. FARMER
+                </div>
+            </div>
+
+            <!-- Why is it important to solve the problem? -->
+            <div class="info-block">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-8-3zm-1 13.07l-3.5-3.5 1.41-1.41 2.09 2.08 4.09-4.08 1.41 1.41-5.5 5.5z"/>
+                    </svg>
+                </div>
+                <div class="question-title">Why is it important to solve the problem?</div>
+                <div class="explanation-text">
+                    1. Solve distribution issue to fulfill demand
+					2. Stabilize the price of chilli in locality
+                </div>
+            </div>
+             <
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gradientBg = document.querySelector('.gradient-background');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.pageYOffset;
+            gradientBg.style.backgroundPosition = `0% ${scrollPosition * 0.5}px`;
+        });
+    </script>
+
+</body>
+</html>
